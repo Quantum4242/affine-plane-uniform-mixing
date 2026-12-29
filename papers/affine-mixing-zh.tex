@@ -6,12 +6,13 @@
 \XeTeXlinebreakskip=0pt plus 1pt
 \renewcommand{\abstractname}{摘要}
 }
-\usepackage[margin=27mm]{geometry}
+\usepackage[margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
 \usepackage[hidelinks]{hyperref}
 \renewcommand{\proofname}{证明}
 \renewcommand{\refname}{参考文献}
 \renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
 \newtheorem{theorem}{定理}[section]
 \newtheorem{proposition}[theorem]{命题}
 \newcommand{\F}{\mathbb F}
@@ -26,7 +27,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-连续时间量子行走的瞬时均匀混合与任意观测时间分布下的均匀平均混合是两个不同的问题。本文在阶数为 $q$ 的有限域仿射平面上构造一类连通、无自环、实对称的带符号加权哈密顿量，其有理谱间隙秩可以任意增大。设相反的有理线性无关谱频率分别具有配对重数 $a_1,\ldots,a_d$，记 $A=\sum_j a_j$。证明两类精确均匀混合均成立当且仅当 $q<4A$，两类近似混合均成立当且仅当 $q\le4A$。临界情形允许任意精度逼近，却不存在精确混合时刻。关键机制是由守恒直线产生的非负概率平方残差，迫使任意精确观测时间分布集中于瞬时混合时刻；该时刻集合离散且可数。进一步将这一机制推广为特征向量加权平方恒等式，并讨论代数采样时刻与谱特征相位的超越性限制。有限域构造、四类混合阈值及任意 Borel 概率测度下的采样刚性均已通过 Lean~4 形式化验证。
+连续时间量子行走的瞬时均匀混合与任意观测时间分布下的均匀平均混合是两个不同的问题。本文在阶数为 $q$ 的有限域仿射平面上构造一类连通、无自环、实对称的带符号加权哈密顿量，其有理谱间隙秩可以任意增大。设相反的有理线性无关谱频率分别具有配对重数 $a_1,\ldots,a_d$，记 $A=\sum_j a_j$。证明两类精确均匀混合均成立当且仅当 $q<4A$，两类近似混合均成立当且仅当 $q\le4A$。临界情形允许任意精度逼近，却不存在精确混合时刻。关键机制是由守恒直线产生的非负概率平方残差，迫使任意精确观测时间分布集中于瞬时混合时刻；该时刻集合离散且可数。进一步证明，不论如何限制允许的观测时刻集合，两类混合之间的等价关系仍成立，并给出仅由两个观测概率确定的定量误差转换。将该机制推广为特征向量加权平方恒等式，并讨论代数采样与谱特征相位限制。有限域构造、四类混合阈值及任意 Borel 概率测度下的采样刚性均已通过 Lean~4 形式化验证。
 \end{abstract}
 
 \section{引言}
@@ -34,7 +35,15 @@
 \[
  U(t)=\exp(itH),\qquad M_{xy}(t)=|U_{xy}(t)|^2.
 \]
-记 $\J$ 为全一矩阵。瞬时均匀混合（IUM）要求存在正时刻 $t$，使 $M(t)=\J/N$；均匀平均混合（UAM）则要求存在观测时间的 Borel 概率测度 $\mu$，使 $\int M(t)\,d\mu(t)=\J/N$。单点时间分布说明 IUM 是 UAM 的特殊情况，但一般而言，时间随机化可以产生新的均匀混合方式。本文讨论自行选择的观测时间分布，与通常的长时间 Ces\`aro 平均不同。近似混合允许上述等式的逐元素误差任意小。
+记 $\J$ 为全一矩阵。瞬时均匀混合（IUM）要求存在正时刻 $t$，使 $M(t)=\J/N$；均匀平均混合（UAM）则要求存在观测时间的 Borel 概率测度 $\mu$，使 $\int M(t)\,d\mu(t)=\J/N$。单点时间分布说明 IUM 是 UAM 的特殊情况，但一般而言，时间随机化可以产生新的均匀混合方式。本文讨论自行选择的观测时间分布，与通常的长时间 Ces\`aro 平均不同。近似混合允许上述等式的逐元素误差任意小。这四种形式是对同一目标的两种自然放宽：
+\[
+\begin{array}{ccc}
+ \text{精确瞬时混合}&\Longrightarrow&\text{精确平均混合}\\[-1mm]
+ \Downarrow&&\Downarrow\\[-1mm]
+ \text{近似瞬时混合}&\Longrightarrow&\text{近似平均混合}.
+\end{array}
+\]
+横向蕴含利用单点时间分布，纵向蕴含来自放宽误差要求。一般图族的反向蕴含未必成立。本文的核心结构性结果证明，在具有零方向能量的仿射平面情形，两条横向反向蕴含成立，甚至允许对观测时间集合施加任意限制；但临界阈值处纵向蕴含不可逆。
 
 结合方案为量子行走提供了经典的谱代数框架 \cite{gmr,chan}，仿射平面结合方案及其特征矩阵也属于成熟的有限几何理论 \cite{mp,mi}。结合代数中复 Hadamard 矩阵的构造与分类已有丰富研究，例如三类拟循环可融合结合方案的情形 \cite{ikuta}。但是，某组静态相位能够生成模长均匀的矩阵，并不能保证真实的一参数时间轨道精确经过它。
 
@@ -93,6 +102,25 @@
 \]
 除以 $q^4$ 即得式 \eqref{eq:witness}。等式左侧为参考直线上总概率相对于均匀目标 $1/q$ 的超额量。所有被积函数均连续且有界。若 Borel 概率测度给出顶点 $x$ 的均匀平均混合，则对恒等式积分可知右侧非负残差几乎处处为零。反之，$S=1$ 使式 \eqref{eq:entries} 中全体矩阵元素的模长等于 $1/q$，故得到全局均匀混合。
 \end{proof}
+
+
+\begin{theorem}[任意允许观测时间集合下的转换]\label{thm:transfer}
+设仿射平面哈密顿量具有一个相对于均匀本征态能量为零的方向，其余方向能量无需配对或线性无关。令 $T\subseteq\R$ 为任意允许的观测时刻集合。存在集中于 $T$ 的精确局部平均混合法，当且仅当存在 $t\in T$ 实现全局瞬时均匀混合；存在集中于 $T$ 的任意精度近似局部平均混合法，当且仅当在 $T$ 内的单一时刻能够任意精度逼近全局均匀混合。
+
+更具体地，若概率测度几乎处处集中于 $T$，且其平均对角概率、参考直线上另一点的平均概率均与 $1/q^2$ 相差小于 $(q-1)\delta^2/q^4$（$0<\delta\le1$），则存在 $t\in T$ 使
+\[
+ |1-S(t)|<\delta,\qquad
+ \max_{u,v}|M_{uv}(t)-1/q^2|<3\delta/q^2 .
+\]
+\end{theorem}
+\begin{proof}
+精确情形由命题 \ref{prop:witness} 及概率为一的集合非空直接得到。近似情形，对式 \eqref{eq:witness} 积分，两项平均概率的误差上界使残差平方的期望严格小于 $\delta^2$。若所有允许时刻的残差均不小于 $\delta$，则期望至少为 $\delta^2$，矛盾。对该允许时刻利用式 \eqref{eq:entries} 及反三角不等式，有
+\[
+ \big||U_{uv}(t)|-1/q\big|\le |1-S(t)|/q .
+\]
+由于残差小于1，利用平方差分解得到所述全局概率误差界。反之，每个允许时刻都可取对应单点时间分布。对于不受限制的时间，由实对称哈密顿量的 $M(-t)=M(t)$，负时刻可替换为正时刻；零时刻不产生精确混合，也不能任意逼近均匀分布。
+\end{proof}
+该定理从具有零方向能量的整个仿射平面族中消除了时间随机化这一额外优化自由度。下面进一步在配对谱子族中完整确定真实时间轨道的可达性阈值。
 
 \begin{theorem}[四类混合的完整阈值]\label{thm:threshold}
 对于式 \eqref{eq:H} 构造的配对谱哈密顿量，存在精确瞬时均匀混合与精确均匀平均混合，两者均等价于 $q<4A$；存在任意精度近似瞬时均匀混合与近似均匀平均混合，两者均等价于 $q\le4A$。当 $q>4A$ 时，对任意观测时间分布 $\mu$，任意平均概率行与均匀分布间的全变差距离至少为
@@ -172,13 +200,50 @@ $P(z)=b+\sum_j a_j(z_j+z_j^{-1})$。假设非零整数向量 $u$ 对应的 $z^u$
 \end{proof}
 因此，当 $q<4A$ 且 $b>0$ 时，虽然存在精确均匀混合，但只搜索代数谱特征相位的算法会遗漏所有精确混合时刻（秩二情形无条件成立）。该结果直接限制了某类统一判定方法的适用范围。
 
+
+\subsection{其他常见观测方式}
+定理 \ref{thm:transfer} 已处理任意允许观测时刻集合下的随机化，而命题 \ref{prop:atomic} 处理无原子分布这一不同类型的限制。对配对谱族还可明确以下常见情形。
+
+\begin{proposition}
+紧支撑平滑概率密度永远不能实现精确均匀平均混合，但能实现任意精度近似当且仅当 $q\le4A$。若所有谱频率与正时间步长 $h$ 均为代数数，则固定时间网格 $h\mathbb N$ 上的单时刻或随机时间均不能精确混合，二者近似混合当且仅当 $q\le4A$。通常的长时间 Ces\`aro 平均不会得到均匀分布。
+\end{proposition}
+\begin{proof}
+平滑密度的精确障碍来自命题 \ref{prop:atomic}。当 $q\le4A$，可在某个正的近似混合时刻附近取短区间。由于所有转移概率函数连续，可将单点时间分布替换成支撑在该区间中的光滑归一化凸起函数密度，仍获得任意精度的近似。超过阈值则统一正误差下界排除此情形。
+
+代数网格上每个非零时刻都是代数数，前述算术命题排除精确瞬时混合，定理 \ref{thm:transfer} 排除精确随机网格混合。对于近似情形，$1,h\beta_1/(2\pi),\ldots,h\beta_d/(2\pi)$ 在有理数上独立：若有非平凡整数关系，则或导致频率线性相关，或使非零代数倍的 $\pi$ 为代数数，均矛盾。由离散 Kronecker 逼近定理 \cite{kn}，网格轨道稠密于环面，因此仍由相同的标量最小值决定阈值。
+
+最后，对于通常的连续长时间平均，任意非零频率的正弦、余弦平均趋于零。由于频率线性无关，不同指标的和、差频率及二倍频率均非零，故
+\[
+ \lim_{B\to\infty}\frac1B\int_0^B F(t)^2\,dt=b^2+2\sum_j a_j^2>0.
+\]
+对式 \eqref{eq:witness} 取长时间平均后，参考直线上的概率超额量具有严格正下界，故不可能得到均匀极限。
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{配对谱族的观测方式分类。网格行假设频率与步长均为代数数。最后一行讨论预先指定的无限时间平均，而非可选择的概率分布。}
+\small
+\begin{tabular}{lcc}
+\toprule
+观测方式 & 精确混合 & 任意逼近\\
+\midrule
+单时刻或任意时间分布 & $q<4A$ & $q\le4A$\\
+紧支撑平滑概率密度 & 不可能 & $q\le4A$\\
+代数网格上的单时刻或随机时刻 & 不可能 & $q\le4A$\\
+预先指定的无限时间平均极限 & 不可能 & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+任意非代数步长的网格可能具有较小的轨道闭包，本文不声称对所有步长给出同一阈值。定理 \ref{thm:transfer} 比上述具体情形更一般：在任意时刻集合限制下，随机时间混合的存在性均化归为该集合上单时刻的精确或近似可达性。这里额外的算术、平滑密度及长时间平均推论为解析证明。
+
 \section{形式化验证及研究边界}
-配套 Lean~4 工程通过有限集基数等价建立实际方向能量赋值，证明仿射平面投影、矩阵指数、真实谱与有理谱秩，并证明任意 Borel 概率时间分布下的四类混合阈值。主定理为 \texttt{PairedMaster.four\_mixing\_thresholds}，\texttt{AffineBorel} 证明真实连续演化的可积性与随机时间刚性，\texttt{AffineAtomic} 证明可数支撑并排除无原子分布。第5节的超越数推论是解析证明，不全部包含在已认证的主定理中。源代码哈希和复现脚本随工程提供。
+配套 Lean~4 工程通过有限集基数等价建立实际方向能量赋值，证明仿射平面投影、矩阵指数、真实谱与有理谱秩，并证明任意 Borel 概率时间分布下的四类混合阈值。主定理为 \texttt{PairedMaster.four\_mixing\_thresholds}，\texttt{AffineBorel} 证明真实连续演化的可积性与随机时间刚性，\texttt{AffineAtomic} 证明可数支撑并排除无原子分布；\texttt{AffineTransfer.exact\_on} 和 \texttt{AffineTransfer.approximate\_on} 核验任意允许观测时刻集合下的等价关系与双观测量定量转换。第5节的超越数推论是解析证明，不全部包含在已认证的主定理中。源代码哈希和复现脚本随工程提供。
 
 该结果确定了一个任意高谱秩的仿射平面加权图族中，精确瞬时、精确平均、近似瞬时及近似平均混合之间的完整关系。应强调本文允许带符号边权，不能据此宣称解决普通无权图或所有哈密顿量的统一分类。将此机制推广到非负权重与更一般的结合方案是后续研究目标。
 
 \paragraph{AI 使用声明}
 研究过程使用生成式人工智能探索数学方向、推导和审查证明、编写及验证 Lean 形式化代码，并协助撰写论文。本文提供可复现源码并明确解析结果与内核认证的边界，供独立审核。本文尚未经过正式同行评议。
+\begingroup\small
 \begin{thebibliography}{99}
 \bibitem{gmr} C. Godsil, N. Mullin, A. Roy, Uniform mixing and association schemes, \emph{Electron. J. Combin.} 24(3), P3.22 (2017), \href{https://arxiv.org/abs/1301.5889}{arXiv:1301.5889}.
 \bibitem{chan} A. Chan, Complex Hadamard matrices, instantaneous uniform mixing and cubes, \emph{Algebraic Combinatorics} 3 (2020), \href{https://doi.org/10.5802/alco.112}{doi:10.5802/alco.112}.
@@ -187,6 +252,8 @@ $P(z)=b+\sum_j a_j(z_j+z_j^{-1})$。假设非零整数向量 $u$ 对应的 $z^u$
 \bibitem{ikuta} T. Ikuta, Classification of complex Hadamard matrices on pseudocyclic amorphous association schemes of three classes, \emph{Kobe Gakuin Law Review} 42(2) (2012), \href{https://www.law-kobegakuin.jp/wp/wp-content/uploads/2018/03/42-2-03.pdf}{publisher PDF}.
 \bibitem{monterde} H. Monterde, Local $\epsilon$-uniform mixing in continuous quantum walks, \href{https://arxiv.org/abs/2603.20977}{arXiv:2603.20977} (2026).
 \bibitem{kang} M. Kang, Moment methods for uniform average mixing on strongly regular graphs, \href{https://arxiv.org/abs/2610.10017}{arXiv:2610.10017} (2026).
+\bibitem{kn} L. Kuipers, H. Niederreiter, \emph{Uniform Distribution of Sequences}, Wiley (1974).
 \bibitem{baker} A. Baker, \emph{Transcendental Number Theory}, Cambridge University Press (1975).
 \end{thebibliography}
+\endgroup
 \end{document}

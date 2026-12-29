@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[a4paper,margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
@@ -17,7 +17,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Instantaneous uniform mixing and uniform average mixing under a freely chosen observation-time law are distinct problems for continuous-time quantum walks. We construct a family of connected, loopless, real signed-weight Hamiltonians on the affine plane of order $q$ with an arbitrarily large rational spectral-gap rank. Assigning multiplicities $a_1,\ldots,a_d$ to pairs of rationally independent opposite energies and writing $A=\sum_j a_j$, we prove a sharp threshold: both exact mixing notions hold precisely for $q<4A$, whereas both approximate notions hold precisely for $q\leq4A$. At the boundary, arbitrary approximation is possible without any exact observation time. Our proof identifies a conserved-line probability witness whose nonnegative residual forces every exact averaging law to be supported on instantaneous mixing times; these times form a discrete countable set. A weighted eigenvector identity places this rigidity mechanism in a more general spectral framework. A further arithmetic result excludes algebraic observation times for algebraic energies and rules out all algebraic spectral characters in the rank-two nonlinear subfamily. The four-way threshold, Hamiltonian construction, spectral readout, and rigidity for arbitrary Borel probability laws are verified in Lean~4.
+Instantaneous uniform mixing and random-time uniform average mixing are distinct problems for continuous-time quantum walks. We construct a family of connected, loopless, real signed-weight Hamiltonians on the affine plane of order $q$ with an arbitrarily large rational spectral-gap rank. Assigning multiplicities $a_1,\ldots,a_d$ to pairs of rationally independent opposite energies and writing $A=\sum_j a_j$, we prove a sharp threshold: both exact mixing notions hold precisely for $q<4A$, whereas both approximate notions hold precisely for $q\leq4A$. At the boundary, arbitrary approximation is possible without any exact observation time. Our proof identifies a conserved-line probability witness whose nonnegative residual forces every exact averaging law to be supported on instantaneous mixing times; these times form a discrete countable set. In fact the equivalence between random-time and instantaneous mixing holds for arbitrary allowed sets of times, independently of the paired-spectrum assumption, with an explicit two-observable error conversion. A weighted eigenvector identity places this rigidity mechanism in a more general spectral framework. A further arithmetic result excludes algebraic observation times for algebraic energies and rules out all algebraic spectral characters in the rank-two nonlinear subfamily. The four-way threshold, Hamiltonian construction, spectral readout, and rigidity for arbitrary Borel probability laws are verified in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -25,7 +25,15 @@ For a real symmetric $N\times N$ Hamiltonian $H$, let
 \[
  U(t)=\exp(itH),\qquad M_{xy}(t)=|U_{xy}(t)|^2.
 \]
-Uniform mixing seeks the matrix $\J/N$ (\(\J\) is the all-ones matrix). Instantaneous uniform mixing (IUM) requires $M(t)=\J/N$ at a positive time. Uniform average mixing (UAM) instead asks for a Borel probability measure $\mu$ on time such that $\int M(t)\,d\mu(t)=\J/N$. Dirac measures give IUM as a special case of UAM, but averages may in general do more than single observations. We distinguish these notions from the conventional long-time Ces\`aro average. Their approximate versions replace equality by arbitrarily small entrywise error.
+Uniform mixing seeks the matrix $\J/N$ (\(\J\) is the all-ones matrix). Instantaneous uniform mixing (IUM) requires $M(t)=\J/N$ at a positive time. Uniform average mixing (UAM) instead asks for a Borel probability measure $\mu$ on time such that $\int M(t)\,d\mu(t)=\J/N$. Dirac measures give IUM as a special case of UAM, but averages may in general do more than single observations. We distinguish these notions from the conventional long-time Ces\`aro average. Their approximate versions replace equality by arbitrarily small entrywise error. The four notions constitute two natural relaxations of a single target, rather than four unrelated definitions:
+\[
+\begin{array}{ccc}
+ \text{exact IUM}&\Longrightarrow&\text{exact UAM}\\[-1mm]
+ \Downarrow&&\Downarrow\\[-1mm]
+ \text{approximate IUM}&\Longrightarrow&\text{approximate UAM}.
+\end{array}
+\]
+The horizontal arrows hold by taking Dirac measures; the vertical arrows follow by relaxing the error. For general graph families the reverse implications need not hold. Our central structural result establishes the reverse horizontal implications for the affine-plane setting, even with an arbitrary admissible time set; it does not reverse the vertical arrows at the critical threshold.
 
 Association schemes provide an important algebraic setting for quantum walks \cite{gmr,chan}. The affine-plane association scheme and its eigenmatrices are classical examples of pseudocyclic amorphic schemes \cite{mp,mi}. Static complex Hadamard matrices in association algebras have been extensively investigated, including the three-class case \cite{ikuta}. Flat phase configurations, however, do not by themselves establish exact reachability on the actual one-parameter time orbit.
 
@@ -80,6 +88,25 @@ Put $C=1-S$. Because $w_{\ell_0}=1$, the scaled diagonal and reference off-diago
 \]
 Dividing by $q^4$ proves \eqref{eq:witness}. The left side is the probability excess on the reference line, above its uniform value $1/q$. All integrands are bounded and continuous. If a Borel probability law gives uniform averaged probabilities at $x$, integrating \eqref{eq:witness} forces the nonnegative residual to vanish almost surely. Conversely, $S=1$ makes every entry in \eqref{eq:entries} have modulus $1/q$, yielding global uniformity. The same argument applies to point masses.
 \end{proof}
+
+
+\begin{theorem}[Transfer for admissible observation times]\label{thm:transfer}
+Let $H$ be an affine-plane Hamiltonian with a zero direction relative to the uniform eigenvalue; the remaining energies need not be paired or independent. Let $T\subseteq\mathbb R$ be any allowed set of observation times. Exact local UAM by a law concentrated on $T$ holds if and only if some $t\in T$ gives global IUM. Approximate local UAM by such laws holds if and only if global IUM can be approximated arbitrarily closely at times in $T$.
+
+More quantitatively, let $\mu(T)=1$ (equivalently, assume $t\in T$ almost surely), and suppose the averaged probabilities at $xx$ and at a reference-line neighbour $xy$ both differ from $1/q^2$ by less than $(q-1)\delta^2/q^4$, where $0<\delta\le1$. Then some $t\in T$ satisfies
+\[
+ |1-S(t)|<\delta,\qquad
+ \max_{u,v}|M_{uv}(t)-1/q^2|<3\delta/q^2 .
+\]
+\end{theorem}
+\begin{proof}
+The exact case follows from Proposition~\ref{prop:witness} and the existence of a point in a probability-one set. In the approximate case, integrate \eqref{eq:witness}. The assumed two entrywise errors give an integrated residual strictly smaller than $\delta^2$. If every admissible time had $|1-S(t)|\ge\delta$, the integral would be at least $\delta^2$, a contradiction. Formula~\eqref{eq:entries} and the reverse triangle inequality yield
+\[
+ \big||U_{uv}(t)|-1/q\big|\le |1-S(t)|/q .
+\]
+Since the residual is less than one, multiplying the amplitude error by the sum of the two amplitudes gives the stated probability bound. Conversely, any such instantaneous observation defines a Dirac law. For unrestricted times, a negative observation can be replaced by its positive counterpart, because the Hamiltonian is real symmetric and $M(-t)=M(t)$; time zero neither mixes nor approximates arbitrarily closely.
+\end{proof}
+This removes averaging as a separate optimization variable for the entire zero-direction affine family. The explicit four-way threshold below resolves the remaining scalar time-orbit question in the paired subfamily.
 
 \begin{theorem}[Four-way threshold]\label{thm:threshold}
 For the Hamiltonian \eqref{eq:H} with the paired spectrum above, exact IUM and exact UAM exist if and only if $q<4A$. Approximate IUM and approximate UAM exist if and only if $q\le4A$. At $q>4A$, for every probability law $\mu$, the total-variation distance of any averaged row from uniform is at least
@@ -139,7 +166,7 @@ when $r_y>0$; zero coordinates have no effect and may use arbitrary unit multipl
 If $v$ has constant modulus on a support of size $m$ containing $x$, then the probability on that support is at least $1/m$, whereas its uniform value is $m/N$. This excludes even approximate UAM if $m^2<N$; at $m^2=N$ every sampled time saturates the inequality. The affine reference line has precisely this critical support size. The general necessary inequality for approximate IUM is due to Monterde; the averaged square identity and equality-case time-law constraint are the contribution here.
 
 \section{Arithmetic of the exact times}
-The following additional analytic consequences use classical transcendence theorems \cite{baker}; they are not needed for Theorem~\ref{thm:threshold}.
+The following additional analytic consequences use classical transcendence theorems \cite{baker}; they are not needed for Theorems~\ref{thm:transfer}--\ref{thm:threshold}.
 \begin{proposition}\label{prop:arithmetic}
 Assume the independent $\beta_j$ are algebraic. Every exact mixing time of the paired family is transcendental. If $d=2$ and $b>0$, then at any exact mixing time every nontrivial integral phase character $\e^{it(u_1\beta_1+u_2\beta_2)}$ is transcendental. The analogous character conclusion for $d\ge2$ follows from Schanuel's conjecture.
 \end{proposition}
@@ -156,13 +183,50 @@ In either case the Laurent polynomial $P$ must vanish identically after setting 
 \end{proof}
 This proves a concrete obstruction to universal mixing algorithms based only on one algebraic phase character. It is particularly relevant when $q<4A$ and $b>0$: exact mixing exists, yet such an algebraic-character search can miss all hits. The rank-two conclusion is unconditional; the stronger arbitrary-rank arithmetic statement is explicitly conditional here.
 
+
+\subsection{Other common observation protocols}
+The transfer theorem classifies the role of randomization on any prescribed set of allowed times, while Proposition~\ref{prop:atomic} handles the distinct constraint of requiring an atomless law. These facts give the following useful consequences for the paired family.
+
+\begin{proposition}\label{prop:protocol}
+Compactly supported smooth densities never produce exact UAM, but their averaged probabilities can approximate uniformity arbitrarily closely if and only if $q\le4A$. If all frequencies and the positive step size $h$ are algebraic, exact mixing is impossible on the fixed grid $h\mathbb N$, while approximate instantaneous and random-grid mixing hold precisely when $q\le4A$. The usual Ces\`aro long-time average is never uniform in this family.
+\end{proposition}
+\begin{proof}
+The density obstruction is Proposition~\ref{prop:atomic}. When $q\le4A$, continuity of the finitely many transition probabilities near a positive approximately mixing time allows replacing its Dirac measure by a smooth normalized bump supported in a sufficiently short positive-time interval. When $q>4A$, the uniform error floor excludes this as well.
+
+On the algebraic grid every nonzero observation time is algebraic; Proposition~\ref{prop:arithmetic} excludes exact IUM and Theorem~\ref{thm:transfer} excludes exact random-grid UAM. For approximation, $1,h\beta_1/(2\pi),\ldots,h\beta_d/(2\pi)$ are rationally independent: a nonzero integer relation would give either a rational dependence among the $\beta_j$ or a nonzero algebraic multiple of $\pi$ equal to an algebraic number, impossible since $\pi$ is transcendental. Discrete Kronecker approximation \cite{kn} then makes the grid phase orbit dense in the torus. The same scalar minimum criterion and Theorem~\ref{thm:transfer} give the grid threshold.
+
+Finally the continuous Ces\`aro time averages of each nonzero-frequency sine or cosine vanish. Independence ensures that the frequencies $\beta_i\pm\beta_j$ for $i\ne j$ and $2\beta_i$ are nonzero. Consequently
+\[
+ \lim_{B\to\infty}\frac1B\int_0^B F(t)^2\,dt=b^2+2\sum_j a_j^2>0.
+\]
+Averaging \eqref{eq:witness} yields strictly positive limiting reference-line probability excess, excluding a uniform limit.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Sampling-protocol classification for the paired family. The grid row assumes algebraic frequencies and step size. The final row concerns the prescribed infinite-time Ces\`aro law, not a selectable probability law.}
+\small
+\begin{tabular}{lcc}
+\toprule
+Protocol or law & Exact & Arbitrarily close\\
+\midrule
+Single observation, or arbitrary time law & $q<4A$ & $q\le4A$\\
+Compactly supported smooth density & Never & $q\le4A$\\
+Single or random algebraic-grid time & Never & $q\le4A$\\
+Prescribed infinite-time Ces\`aro limit & Never & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+A grid with arbitrary nonalgebraic spacing may have a smaller orbit closure; no universal grid-spacing claim is made. Theorem~\ref{thm:transfer} is more general than these examples: under any timing-set restriction, existence with arbitrary randomization reduces to existence at one allowed time, or arbitrarily close such times. The additional arithmetic and smooth-density/long-time-average corollaries above are analytical rather than end-to-end Lean-certified.
+
 \section{Verification and scope}
-The accompanying Lean~4 source fixes a concrete finite-field labeling by a cardinality equivalence. Incidence identities, nonzero orthogonal projectors, actual matrix exponentiation, spectrum and rational rank, and the four-way threshold are formalized. The main declaration is \texttt{PairedMaster.four\_mixing\_thresholds}; \texttt{PairedClassification} and \texttt{AffineBorel} handle arbitrary Borel measures and explicit integrability. \texttt{AffineAtomic} proves countable support and rules out all nonatomic exact laws. The arithmetic consequences in Section~5 are analytic proofs, not part of the stated kernel-certified boundary. Replay scripts and source hashes accompany the package.
+The accompanying Lean~4 source fixes a concrete finite-field labeling by a cardinality equivalence. Incidence identities, nonzero orthogonal projectors, actual matrix exponentiation, spectrum and rational rank, and the four-way threshold are formalized. The main declaration is \texttt{PairedMaster.four\_mixing\_thresholds}; \texttt{PairedClassification} and \texttt{AffineBorel} handle arbitrary Borel measures and explicit integrability. \texttt{AffineAtomic} proves countable support and rules out all nonatomic exact laws. The \texttt{AffineTransfer} module, through \texttt{exact\_on} and \texttt{approximate\_on}, verifies the admissible-time-set equivalences, with the explicit two-observable error estimate. The arithmetic consequences in Section~5 are analytic proofs, not part of the stated kernel-certified boundary. Replay scripts and source hashes accompany the package.
 
 These results isolate one structural setting in which IUM and UAM have exactly the same existence threshold but differ sharply from approximate reachability. The Hamiltonians are signed and weighted, not a new classification of simple graphs. Extending the mechanism to nonnegative weights or arbitrary association schemes poses a further problem.
 
 \paragraph{AI-use declaration.} Generative AI was used to explore the mathematical direction, derive and review proofs, write and test the Lean formalization, and prepare this manuscript. The reproducible source and declared proof boundaries are provided for independent inspection. This manuscript has not undergone formal peer review.
 
+\begingroup\small
 \begin{thebibliography}{99}
 \bibitem{gmr} C. Godsil, N. Mullin, A. Roy, Uniform mixing and association schemes, \emph{Electron. J. Combin.} 24(3), P3.22 (2017), \href{https://arxiv.org/abs/1301.5889}{arXiv:1301.5889}.
 \bibitem{chan} A. Chan, Complex Hadamard matrices, instantaneous uniform mixing and cubes, \emph{Algebraic Combinatorics} 3 (2020), \href{https://doi.org/10.5802/alco.112}{doi:10.5802/alco.112}.
@@ -171,6 +235,8 @@ These results isolate one structural setting in which IUM and UAM have exactly t
 \bibitem{ikuta} T. Ikuta, Classification of complex Hadamard matrices on pseudocyclic amorphous association schemes of three classes, \emph{Kobe Gakuin Law Review} 42(2) (2012), \href{https://www.law-kobegakuin.jp/wp/wp-content/uploads/2018/03/42-2-03.pdf}{publisher PDF}.
 \bibitem{monterde} H. Monterde, Local $\epsilon$-uniform mixing in continuous quantum walks, \href{https://arxiv.org/abs/2603.20977}{arXiv:2603.20977} (2026).
 \bibitem{kang} M. Kang, Moment methods for uniform average mixing on strongly regular graphs, \href{https://arxiv.org/abs/2610.10017}{arXiv:2610.10017} (2026).
+\bibitem{kn} L. Kuipers, H. Niederreiter, \emph{Uniform Distribution of Sequences}, Wiley (1974).
 \bibitem{baker} A. Baker, \emph{Transcendental Number Theory}, Cambridge University Press (1975).
 \end{thebibliography}
+\endgroup
 \end{document}

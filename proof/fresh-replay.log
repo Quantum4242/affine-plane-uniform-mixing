@@ -8,6 +8,7 @@ replaying AffinePhaseClassification
 replaying AffinePhysical
 replaying AffinePlaneGeometry
 replaying AffineProjectors
+replaying AffineTransfer
 replaying AffineWitness
 replaying CyclePilotAbstract
 replaying CyclePilotApproxCriterion

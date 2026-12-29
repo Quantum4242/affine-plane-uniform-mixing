@@ -1,0 +1,83 @@
+AffineTransfer.lean:16:0: warning: automatically included section variable(s) unused in theorem `AffineTransfer.residual_neg`:
+  [Field F]
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+AffineTransfer.lean:26:0: warning: automatically included section variable(s) unused in theorem `AffineTransfer.residual_zero_time`:
+  [Field F]
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+AffineTransfer.lean:28:28: warning: This simp argument is unused:
+  show (0 : ℝ) ≤ q by positivity
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.card_option]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+AffineTransfer.lean:69:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+AffineTransfer.lean:96:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+AffineTransfer.lean:102:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+AffineTransfer.lean:139:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+AffineTransfer.lean:165:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+AffineTransfer.lean:171:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+AffineTransfer.lean:196:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'AffineTransfer.exact_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineTransfer.approximate_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineTransfer.residual_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineTransfer.two_observable_transfer_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineTransfer.two_observable_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineTransfer.exact_local_average_iff_global_instant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineTransfer.approximate_local_average_iff_global_instant' depends on axioms: [propext, Classical.choice, Quot.sound]

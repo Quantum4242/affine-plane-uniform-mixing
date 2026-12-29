@@ -19,8 +19,8 @@ export LEAN_PATH="$work/CycleMathlib/.lake/build/lib/lean:$(find "$work/CycleMat
 tmp="$(mktemp -d "$work/affine-check.XXXXXX")"
 export QW_JOBS="${QW_JOBS:-2}"
 echo "Build outputs and logs: $tmp"
-python "$root/scripts/build_dag.py" "$root/lean" "$tmp/compiled" --stock-check AffineAtomic WeightedSpectralWitness SaturatedSupport PairedMaster PairedSpectrum | tee "$tmp/fresh-build.log"
-grep -qx 'DONE 51' "$tmp/fresh-build.log"
+python "$root/scripts/build_dag.py" "$root/lean" "$tmp/compiled" --stock-check AffineAtomic WeightedSpectralWitness SaturatedSupport PairedMaster PairedSpectrum AffineTransfer | tee "$tmp/fresh-build.log"
+grep -qx 'DONE 52' "$tmp/fresh-build.log"
 python - "$tmp/compiled/logs" <<'PY'
 from pathlib import Path
 import re,sys
@@ -31,7 +31,7 @@ for p in sorted(logs.glob('*.compile.log')):
         reports.append(line)
         a=re.search(r'\[([^]]*)\]',line)
         assert a and set(filter(None,(z.strip() for z in a[1].split(',')))) <= {'propext','Classical.choice','Quot.sound'},(p,line)
-assert len(reports)==177,len(reports)
-assert len(list(logs.glob('*.replay.log')))==51
-print('PASS',len(reports),'standard-only axiom reports and 51 stock replays')
+assert len(reports)==184,len(reports)
+assert len(list(logs.glob('*.replay.log')))==52
+print('PASS',len(reports),'standard-only axiom reports and 52 stock replays')
 PY
