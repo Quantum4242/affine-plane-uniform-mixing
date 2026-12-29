@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\J}{\mathbf J}
+\newcommand{\e}{\mathrm e}
+\title{\textbf{Uniform Mixing and Sampling Rigidity\\in Weighted Affine-Plane Quantum Walks}}
+\author{}
+\date{December 29, 2026\\ \small Research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Instantaneous uniform mixing and uniform average mixing under a freely chosen observation-time law are distinct problems for continuous-time quantum walks. We construct a family of connected, loopless, real signed-weight Hamiltonians on the affine plane of order $q$ with an arbitrarily large rational spectral-gap rank. Assigning multiplicities $a_1,\ldots,a_d$ to pairs of rationally independent opposite energies and writing $A=\sum_j a_j$, we prove a sharp threshold: both exact mixing notions hold precisely for $q<4A$, whereas both approximate notions hold precisely for $q\leq4A$. At the boundary, arbitrary approximation is possible without any exact observation time. Our proof identifies a conserved-line probability witness whose nonnegative residual forces every exact averaging law to be supported on instantaneous mixing times; these times form a discrete countable set. A weighted eigenvector identity places this rigidity mechanism in a more general spectral framework. A further arithmetic result excludes algebraic observation times for algebraic energies and rules out all algebraic spectral characters in the rank-two nonlinear subfamily. The four-way threshold, Hamiltonian construction, spectral readout, and rigidity for arbitrary Borel probability laws are verified in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+For a real symmetric $N\times N$ Hamiltonian $H$, let
+\[
+ U(t)=\exp(itH),\qquad M_{xy}(t)=|U_{xy}(t)|^2.
+\]
+Uniform mixing seeks the matrix $\J/N$ (\(\J\) is the all-ones matrix). Instantaneous uniform mixing (IUM) requires $M(t)=\J/N$ at a positive time. Uniform average mixing (UAM) instead asks for a Borel probability measure $\mu$ on time such that $\int M(t)\,d\mu(t)=\J/N$. Dirac measures give IUM as a special case of UAM, but averages may in general do more than single observations. We distinguish these notions from the conventional long-time Ces\`aro average. Their approximate versions replace equality by arbitrarily small entrywise error.
+
+Association schemes provide an important algebraic setting for quantum walks \cite{gmr,chan}. The affine-plane association scheme and its eigenmatrices are classical examples of pseudocyclic amorphic schemes \cite{mp,mi}. Static complex Hadamard matrices in association algebras have been extensively investigated, including the three-class case \cite{ikuta}. Flat phase configurations, however, do not by themselves establish exact reachability on the actual one-parameter time orbit.
+
+For random-time mixing, Kang's moment theory classifies strongly regular graphs and identifies a density obstruction in that setting \cite{kang}. Monterde's eigenvector condition for approximate local IUM is a complementary spectral obstruction \cite{monterde}. Our focus is a distinct signed-weight family with many rationally independent frequencies. We use the classical affine geometry to connect exact reachability, approximate reachability, and the structure of all averaging measures. We make no claim to classify all ordinary unweighted graphs or all weighted Hamiltonians.
+
+\section{The affine-plane construction}
+Let $q$ be a prime power and $X=\F_q^2$. Its $q+1$ parallel classes are indexed by $L=\F_q\cup\{\infty\}$. For $\ell\in L$, let $E_\ell(x,y)$ indicate that $x$ and $y$ lie on a common line of direction $\ell$. Each such class partitions $X$ into $q$ lines of size $q$. Two lines of distinct directions meet at exactly one point, and two distinct points determine a unique direction. Consequently
+\begin{equation}\label{eq:inc}
+ E_\ell^2=qE_\ell,\qquad E_\ell E_k=\J\quad(\ell\ne k),\qquad
+ E_\ell\J=q\J,\qquad \sum_{\ell\in L}E_\ell=qI+\J.
+\end{equation}
+Put $P_0=\J/q^2$ and $P_\ell=E_\ell/q-P_0$. Equation~\eqref{eq:inc} gives a complete orthogonal resolution of the identity:
+\[
+ P_\alpha P_\gamma=\delta_{\alpha\gamma}P_\alpha,\qquad
+ P_0+\sum_{\ell\in L}P_\ell=I.
+\]
+Here $\operatorname{rank}P_0=1$ and $\operatorname{rank}P_\ell=q-1$.
+
+Choose $d\ge2$ nonzero real numbers $\beta_1,\ldots,\beta_d$ linearly independent over $\Q$, and positive integers $a_j$. Set $A=\sum_j a_j$ and assume $2A\le q$. Assign $a_j$ directions energy $+\beta_j$ and $a_j$ directions energy $-\beta_j$, and the remaining $h=q+1-2A\ge1$ directions energy zero. Denote the assigned energy by $\lambda_\ell$. Define
+\begin{equation}\label{eq:H}
+ H=\sum_{\ell\in L}\lambda_\ell P_\ell .
+\end{equation}
+The energies sum to zero, so $H_{xx}=0$; for distinct $x,y$,
+\[
+ H_{xy}=\frac{\lambda_{\ell(x,y)}}q .
+\]
+This is a real symmetric adjacency Hamiltonian, generally with both positive and negative weights. Its support is connected: two distinct nonzero directions occur, and the line of the first through $x$ intersects the line of the second through $y$. The resulting path has length at most two. The spectrum is exactly $\{0,\pm\beta_1,\ldots,\pm\beta_d\}$ and the rational gap rank is $d$. In particular, the family permits unbounded rank by increasing $q$.
+
+Write $w_\ell(t)=\e^{it\lambda_\ell}$ and $S(t)=\sum_\ell w_\ell(t)$. The resolution gives the actual matrix exponential, not a formal independent-phase model:
+\begin{equation}\label{eq:entries}
+ U_{xx}=\frac{1+(q-1)S}{q^2},\qquad
+ U_{xy}=\frac{1-S+qw_{\ell(x,y)}}{q^2}\quad(x\ne y).
+\end{equation}
+In the paired construction $S$ is real. With $b=q-2A$ and $F(t)=S(t)-1$,
+\begin{equation}\label{eq:F}
+ F(t)=b+2\sum_{j=1}^d a_j\cos(\beta_jt).
+\end{equation}
+
+\section{Sampling rigidity and the four-way threshold}
+\begin{proposition}[Conserved-line witness]\label{prop:witness}
+For any affine-plane direction spectrum with a zero direction $\ell_0$, fix $x$ and any other point $y$ on its $\ell_0$ line. At every time,
+\begin{equation}\label{eq:witness}
+ M_{xx}+(q-1)M_{xy}-\frac1q
+ =\frac{q-1}{q^3}|1-S(t)|^2 .
+\end{equation}
+An exact random-time law from a single vertex is therefore equivalent to $S(t)=1$ almost surely, and then gives global UAM.
+\end{proposition}
+\begin{proof}
+Put $C=1-S$. Because $w_{\ell_0}=1$, the scaled diagonal and reference off-diagonal amplitudes are $q-(q-1)C$ and $q+C$. Expanding,
+\[
+ |q-(q-1)C|^2+(q-1)|q+C|^2=q^3+q(q-1)|C|^2.
+\]
+Dividing by $q^4$ proves \eqref{eq:witness}. The left side is the probability excess on the reference line, above its uniform value $1/q$. All integrands are bounded and continuous. If a Borel probability law gives uniform averaged probabilities at $x$, integrating \eqref{eq:witness} forces the nonnegative residual to vanish almost surely. Conversely, $S=1$ makes every entry in \eqref{eq:entries} have modulus $1/q$, yielding global uniformity. The same argument applies to point masses.
+\end{proof}
+
+\begin{theorem}[Four-way threshold]\label{thm:threshold}
+For the Hamiltonian \eqref{eq:H} with the paired spectrum above, exact IUM and exact UAM exist if and only if $q<4A$. Approximate IUM and approximate UAM exist if and only if $q\le4A$. At $q>4A$, for every probability law $\mu$, the total-variation distance of any averaged row from uniform is at least
+\[
+ \frac{q-1}{q^3}(q-4A)^2 .
+\]
+At $q=4A$ no time law gives exact UAM.
+\end{theorem}
+\begin{proof}
+The positive-time orbit of $(\e^{it\beta_j})_{j=1}^d$ is dense in the $d$-torus, in every positive tail, by rational independence and Kronecker approximation. The torus minimum and maximum of $F$ are $q-4A$ and $q$.
+If $q<4A$, the continuous time function has both signs at arbitrarily late times, hence has arbitrarily late exact zeros by the intermediate value theorem. Proposition~\ref{prop:witness} proves the exact conclusions.
+
+If $q=4A$, all $a_j>0$ imply that a zero requires $\cos(\beta_jt)=-1$ for every $j$. At any such time $\beta_it/\pi$ and $\beta_jt/\pi$ would both be odd integers, contradicting independence for $i\ne j$. The torus minimum nevertheless equals zero, so there are arbitrarily late times with $|F|$ arbitrarily small. From \eqref{eq:entries}, the reverse triangle inequality yields
+\[
+ \big||U_{xy}|-1/q\big|\le |F|/q .
+\]
+For $|F|<1$ this implies
+\[
+ |M_{xy}-1/q^2|\le 3|F|/q^2.
+\]
+Consequently approximate IUM, and hence approximate UAM by Dirac laws, hold at the boundary. Exact UAM is excluded by Proposition~\ref{prop:witness}.
+
+Finally if $q>4A$, the phase residual satisfies $|F(t)|\ge q-4A$ for every $t$. The integrated line witness bounds the probability excess on a set of $q$ entries of the row, hence bounds its total-variation distance from below by the claimed constant. This excludes both approximate notions, including laws which are not finitely supported.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{threshold.pdf}
+\caption{Illustration with $(\beta_1,\beta_2)=(1,\sqrt2)$ and $a_1=a_2=1$.  The three admissible field orders give exact, approximate-only, and separated regimes. Dashed lines mark the torus minima of $F/q$. The trajectories are illustrations, not computational proofs of the threshold.}
+\label{fig:threshold}
+\end{figure}
+
+The threshold includes every prime-power order and all positive multiplicities satisfying the capacity constraint. For example, $q=5$, $8$, and $16$ with $a_1=a_2=1$ give the three regimes in Figure~\ref{fig:threshold}. For every fixed admissible graph there is no distinction between entrywise and other finite-dimensional norm formulations of arbitrarily accurate mixing.
+
+\begin{proposition}[Atomicity]\label{prop:atomic}
+In any affine-plane Hamiltonian with a zero direction relative to the uniform eigenvalue, every exact local UAM law is carried by a countable discrete set of times. In particular, no nonatomic law, including an absolutely continuous law, can give exact UAM.
+\end{proposition}
+\begin{proof}
+The real analytic function $g(t)=\operatorname{Re}S(t)-1$ satisfies $g(0)=q\ne0$. Its real zeros are isolated and countable. By Proposition~\ref{prop:witness}, an exact law gives full measure to $\{t:S(t)=1\}$, a subset of these zeros. A nonatomic law gives measure zero to every countable set.
+\end{proof}
+
+\section{A general spectral equality certificate}
+The conserved-line identity is an instance of a more general local spectral certificate. It also makes explicit the equality case of an eigenvector obstruction familiar from approximate IUM \cite{monterde}.
+\begin{proposition}\label{prop:weighted}
+Let $Hv=\lambda v$ be a nonzero eigenvector of any finite Hermitian matrix. For a start vertex $x$, set $r_y=|v_y|$, $R=\sum_y r_y$, and $c=|v_x|$. There are unit-modulus coordinate multipliers of $U_{yx}(t)$ giving $z_y(t)$ such that $\sum_y r_y z_y(t)=c$ and
+\begin{equation}\label{eq:general}
+ \sum_y r_y M_{yx}(t)-\frac{c^2}{R}
+ =\sum_y r_y\left|z_y(t)-\frac{c}{R}\right|^2.
+\end{equation}
+Consequently even approximate local UAM requires $\sqrt N|v_x|\le\|v\|_1$. If equality holds for $N>1$, any exact averaging law forces $z_y=c/R$ almost surely on all nonzero coordinates of $v$.
+\end{proposition}
+\begin{proof}
+For $c>0$ take
+$z_y=\e^{-it\lambda}(v_x/c)(\overline v_y/r_y)U_{yx}$
+when $r_y>0$; zero coordinates have no effect and may use arbitrary unit multipliers. If $c=0$ omit $v_x/c$. Since $v^*U=\e^{it\lambda}v^*$, the asserted weighted sum is $c$. Expand the squares. At the uniform target the left side is $R/N-c^2/R$; taking expectations preserves nonnegativity and equality forces each positive-weight residual to vanish.
+\end{proof}
+If $v$ has constant modulus on a support of size $m$ containing $x$, then the probability on that support is at least $1/m$, whereas its uniform value is $m/N$. This excludes even approximate UAM if $m^2<N$; at $m^2=N$ every sampled time saturates the inequality. The affine reference line has precisely this critical support size. The general necessary inequality for approximate IUM is due to Monterde; the averaged square identity and equality-case time-law constraint are the contribution here.
+
+\section{Arithmetic of the exact times}
+The following additional analytic consequences use classical transcendence theorems \cite{baker}; they are not needed for Theorem~\ref{thm:threshold}.
+\begin{proposition}\label{prop:arithmetic}
+Assume the independent $\beta_j$ are algebraic. Every exact mixing time of the paired family is transcendental. If $d=2$ and $b>0$, then at any exact mixing time every nontrivial integral phase character $\e^{it(u_1\beta_1+u_2\beta_2)}$ is transcendental. The analogous character conclusion for $d\ge2$ follows from Schanuel's conjecture.
+\end{proposition}
+\begin{proof}
+At a nonzero algebraic time, the exponents $0,\pm it\beta_j$ are distinct algebraic numbers. The nontrivial relation $b+\sum_j a_j(\e^{it\beta_j}+\e^{-it\beta_j})=0$ contradicts Lindemann--Weierstrass (omit the constant if $b=0$). Time zero is not a root.
+
+For the character assertion, put $z_j=\e^{it\beta_j}$ and
+$P(z)=b+\sum_j a_j(z_j+z_j^{-1})$.
+If $z^u$ is algebraic for a nonzero integral $u$, divide $u$ by the gcd of its coordinates, since an element with an algebraic positive integral power is itself algebraic. Complete this primitive vector to an integral unimodular basis, with new variables $X=z^u$ and $Y_2,\ldots,Y_d$ and independent algebraic frequency basis $\gamma_1,\ldots,\gamma_d$.
+
+When $d=2$, the other variable is transcendental by Gelfond--Schneider: for algebraic $X\ne0,1$, the expression $\e^{it\gamma_2}$ is a value of $X^{\gamma_2/\gamma_1}$ with an algebraic irrational exponent, using the logarithm $it\gamma_1$. If $X=1$, write $t\gamma_1=2k\pi$ with nonzero integer $k$, and apply the theorem to $(-1)^{2k\gamma_2/\gamma_1}$. For general $d$, Schanuel gives transcendence degree at least $d$ for the $d$ independent inputs $it\gamma_j$ and their exponentials. The inputs lie in the field generated over the algebraic numbers by $t$, contributing at most one; the first exponential $X$ is algebraic by assumption. Thus the remaining $d-1$ exponential variables must be algebraically independent over the algebraic numbers.
+
+In either case the Laurent polynomial $P$ must vanish identically after setting $X$ to its algebraic value. Group its exponents by cosets modulo $\mathbb Z u$. Each coset with a nonzero coefficient must contain at least two terms, since $X\ne0$. The coset containing $0$ has a nonzero constant term $b$, so it must contain some $\pm e_j$, forcing $u$ to be a coordinate direction. Every exponent on another coordinate is then a singleton coset, a contradiction.
+\end{proof}
+This proves a concrete obstruction to universal mixing algorithms based only on one algebraic phase character. It is particularly relevant when $q<4A$ and $b>0$: exact mixing exists, yet such an algebraic-character search can miss all hits. The rank-two conclusion is unconditional; the stronger arbitrary-rank arithmetic statement is explicitly conditional here.
+
+\section{Verification and scope}
+The accompanying Lean~4 source fixes a concrete finite-field labeling by a cardinality equivalence. Incidence identities, nonzero orthogonal projectors, actual matrix exponentiation, spectrum and rational rank, and the four-way threshold are formalized. The main declaration is \texttt{PairedMaster.four\_mixing\_thresholds}; \texttt{PairedClassification} and \texttt{AffineBorel} handle arbitrary Borel measures and explicit integrability. \texttt{AffineAtomic} proves countable support and rules out all nonatomic exact laws. The arithmetic consequences in Section~5 are analytic proofs, not part of the stated kernel-certified boundary. Replay scripts and source hashes accompany the package.
+
+These results isolate one structural setting in which IUM and UAM have exactly the same existence threshold but differ sharply from approximate reachability. The Hamiltonians are signed and weighted, not a new classification of simple graphs. Extending the mechanism to nonnegative weights or arbitrary association schemes poses a further problem.
+
+\paragraph{AI-use declaration.} Generative AI was used to explore the mathematical direction, derive and review proofs, write and test the Lean formalization, and prepare this manuscript. The reproducible source and declared proof boundaries are provided for independent inspection. This manuscript has not undergone formal peer review.
+
+\begin{thebibliography}{99}
+\bibitem{gmr} C. Godsil, N. Mullin, A. Roy, Uniform mixing and association schemes, \emph{Electron. J. Combin.} 24(3), P3.22 (2017), \href{https://arxiv.org/abs/1301.5889}{arXiv:1301.5889}.
+\bibitem{chan} A. Chan, Complex Hadamard matrices, instantaneous uniform mixing and cubes, \emph{Algebraic Combinatorics} 3 (2020), \href{https://doi.org/10.5802/alco.112}{doi:10.5802/alco.112}.
+\bibitem{mp} M. Muzychuk, I. Ponomarenko, On pseudocyclic association schemes, \emph{Ars Math. Contemp.} 5 (2012), 1--25, \href{https://arxiv.org/abs/0910.0682}{arXiv:0910.0682}.
+\bibitem{mi} A. Munemasa, T. Ikuta, Pseudocyclic association schemes and strongly regular graphs, \emph{Eur. J. Combin.} 31 (2010), 1513--1519, \href{https://arxiv.org/abs/0808.3676}{arXiv:0808.3676}.
+\bibitem{ikuta} T. Ikuta, Classification of complex Hadamard matrices on pseudocyclic amorphous association schemes of three classes, \emph{Kobe Gakuin Law Review} 42(2) (2012), \href{https://www.law-kobegakuin.jp/wp/wp-content/uploads/2018/03/42-2-03.pdf}{publisher PDF}.
+\bibitem{monterde} H. Monterde, Local $\epsilon$-uniform mixing in continuous quantum walks, \href{https://arxiv.org/abs/2603.20977}{arXiv:2603.20977} (2026).
+\bibitem{kang} M. Kang, Moment methods for uniform average mixing on strongly regular graphs, \href{https://arxiv.org/abs/2610.10017}{arXiv:2610.10017} (2026).
+\bibitem{baker} A. Baker, \emph{Transcendental Number Theory}, Cambridge University Press (1975).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,30 @@
+AffineAtomic.lean:18:0: warning: automatically included section variable(s) unused in theorem `AffineAtomic.scalar_analytic`:
+  [Field F]
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+AffineAtomic.lean:28:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [scalarResidual, Fintype.card_option]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+AffineAtomic.lean:26:0: warning: automatically included section variable(s) unused in theorem `AffineAtomic.scalar_nonzero`:
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+AffineAtomic.lean:42:0: warning: automatically included section variable(s) unused in theorem `AffineAtomic.phase_sum_root`:
+  [Field F]
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field F] [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'AffineAtomic.scalar_roots_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineAtomic.exact_times_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineAtomic.exact_law_countable_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AffineAtomic.no_atomless_law' depends on axioms: [propext, Classical.choice, Quot.sound]

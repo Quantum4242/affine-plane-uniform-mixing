@@ -1,0 +1,192 @@
+\IfFileExists{ctexart.cls}{\documentclass[UTF8,11pt,a4paper]{ctexart}}{
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Noto Serif CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\renewcommand{\abstractname}{摘要}
+}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\J}{\mathbf J}
+\newcommand{\e}{\mathrm e}
+\title{\textbf{加权仿射平面量子行走的均匀混合与采样刚性}}
+\author{}
+\date{2026年12月29日\\ \small 研究稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+连续时间量子行走的瞬时均匀混合与任意观测时间分布下的均匀平均混合是两个不同的问题。本文在阶数为 $q$ 的有限域仿射平面上构造一类连通、无自环、实对称的带符号加权哈密顿量，其有理谱间隙秩可以任意增大。设相反的有理线性无关谱频率分别具有配对重数 $a_1,\ldots,a_d$，记 $A=\sum_j a_j$。证明两类精确均匀混合均成立当且仅当 $q<4A$，两类近似混合均成立当且仅当 $q\le4A$。临界情形允许任意精度逼近，却不存在精确混合时刻。关键机制是由守恒直线产生的非负概率平方残差，迫使任意精确观测时间分布集中于瞬时混合时刻；该时刻集合离散且可数。进一步将这一机制推广为特征向量加权平方恒等式，并讨论代数采样时刻与谱特征相位的超越性限制。有限域构造、四类混合阈值及任意 Borel 概率测度下的采样刚性均已通过 Lean~4 形式化验证。
+\end{abstract}
+
+\section{引言}
+设有限维实对称哈密顿量为 $H$，顶点数为 $N$。连续时间量子行走的演化矩阵及转移概率矩阵分别为
+\[
+ U(t)=\exp(itH),\qquad M_{xy}(t)=|U_{xy}(t)|^2.
+\]
+记 $\J$ 为全一矩阵。瞬时均匀混合（IUM）要求存在正时刻 $t$，使 $M(t)=\J/N$；均匀平均混合（UAM）则要求存在观测时间的 Borel 概率测度 $\mu$，使 $\int M(t)\,d\mu(t)=\J/N$。单点时间分布说明 IUM 是 UAM 的特殊情况，但一般而言，时间随机化可以产生新的均匀混合方式。本文讨论自行选择的观测时间分布，与通常的长时间 Ces\`aro 平均不同。近似混合允许上述等式的逐元素误差任意小。
+
+结合方案为量子行走提供了经典的谱代数框架 \cite{gmr,chan}，仿射平面结合方案及其特征矩阵也属于成熟的有限几何理论 \cite{mp,mi}。结合代数中复 Hadamard 矩阵的构造与分类已有丰富研究，例如三类拟循环可融合结合方案的情形 \cite{ikuta}。但是，某组静态相位能够生成模长均匀的矩阵，并不能保证真实的一参数时间轨道精确经过它。
+
+对于随机时间平均，Kang 在强正则图上建立了矩方法分类并研究了连续密度的存在性 \cite{kang}。Monterde 则提出了近似局部瞬时混合的特征向量障碍 \cite{monterde}。本文研究具有任意高谱秩的一类带符号加权图，将真实时间可达性、近似可达性及全部观测时间分布联系起来。本文不涉及全体无权简单图或任意加权哈密顿量的完整分类。
+
+\section{仿射平面哈密顿量}
+设 $q$ 为素数幂，顶点集 $X=\F_q^2$。用 $L=\F_q\cup\{\infty\}$ 标记 $q+1$ 个方向。令 $E_\ell(x,y)$ 表示两点是否处于同一条 $\ell$ 方向的直线上。每个方向的 $q$ 条平行线各有 $q$ 个点。异方向的两条直线恰交于一点，任意两不同点也恰好确定一个方向。因此
+\begin{equation}\label{eq:inc}
+ E_\ell^2=qE_\ell,\quad E_\ell E_k=\J\;(\ell\ne k),
+ \quad E_\ell\J=q\J,\quad \sum_{\ell\in L}E_\ell=qI+\J .
+\end{equation}
+定义
+\[
+ P_0=\frac{\J}{q^2},\qquad P_\ell=\frac{E_\ell}{q}-P_0.
+\]
+由式 \eqref{eq:inc} 可知这些矩阵两两正交、均为实对称投影，且
+\[
+ P_\alpha P_\gamma=\delta_{\alpha\gamma}P_\alpha,\qquad
+ P_0+\sum_{\ell\in L}P_\ell=I.
+\]
+其中 $\operatorname{rank}P_0=1$，$\operatorname{rank}P_\ell=q-1$。
+
+取 $d\ge2$ 个有理线性无关的非零实频率 $\beta_1,\ldots,\beta_d$，以及正整数重数 $a_j$，记 $A=\sum_j a_j$，假设 $2A\le q$。对 $+\beta_j$ 和 $-\beta_j$ 各分配 $a_j$ 个方向，剩余 $h=q+1-2A\ge1$ 个方向赋予零能量。以 $\lambda_\ell$ 表示方向能量，定义
+\begin{equation}\label{eq:H}
+ H=\sum_{\ell\in L}\lambda_\ell P_\ell .
+\end{equation}
+由于方向能量之和为零，$H_{xx}=0$。对 $x\ne y$，
+\[
+ H_{xy}=\frac{\lambda_{\ell(x,y)}}q .
+\]
+因此 $H$ 为实对称、无自环的带符号加权邻接矩阵。它的非零边支撑是连通的：取两个不同的非零能量方向，经过 $x$ 的第一方向直线与经过 $y$ 的第二方向直线具有唯一交点，从而任意两点间存在不超过两条边的路径。其谱恰为 $\{0,\pm\beta_1,\ldots,\pm\beta_d\}$，有理谱间隙秩为 $d$。增大 $q$ 即可实现任意高谱秩。
+
+令 $w_\ell(t)=\e^{it\lambda_\ell}$，$S(t)=\sum_\ell w_\ell(t)$。利用投影分解，得到真实矩阵指数的逐元素公式
+\begin{equation}\label{eq:entries}
+ U_{xx}=\frac{1+(q-1)S}{q^2},\qquad
+ U_{xy}=\frac{1-S+qw_{\ell(x,y)}}{q^2}\quad(x\ne y).
+\end{equation}
+在配对谱情形，$S$ 为实数。令 $b=q-2A$，则
+\begin{equation}\label{eq:F}
+ F(t)=S(t)-1=b+2\sum_{j=1}^d a_j\cos(\beta_jt).
+\end{equation}
+
+\section{采样刚性与四类混合阈值}
+\begin{proposition}[守恒直线概率恒等式]\label{prop:witness}
+对于任意具有零方向能量 $\ell_0$ 的仿射平面哈密顿量，固定顶点 $x$，并在通过 $x$ 的 $\ell_0$ 直线上取另一点 $y$。对所有时间，
+\begin{equation}\label{eq:witness}
+ M_{xx}+(q-1)M_{xy}-\frac1q
+ =\frac{q-1}{q^3}|1-S(t)|^2 .
+\end{equation}
+从某一个顶点出发的精确随机时间均匀混合，当且仅当 $S(t)=1$ 几乎处处成立，此时自动得到全局均匀平均混合。
+\end{proposition}
+\begin{proof}
+记 $C=1-S$。由于 $w_{\ell_0}=1$，将对角及参考非对角振幅乘以 $q^2$，分别为 $q-(q-1)C$ 及 $q+C$。直接展开得到
+\[
+ |q-(q-1)C|^2+(q-1)|q+C|^2=q^3+q(q-1)|C|^2.
+\]
+除以 $q^4$ 即得式 \eqref{eq:witness}。等式左侧为参考直线上总概率相对于均匀目标 $1/q$ 的超额量。所有被积函数均连续且有界。若 Borel 概率测度给出顶点 $x$ 的均匀平均混合，则对恒等式积分可知右侧非负残差几乎处处为零。反之，$S=1$ 使式 \eqref{eq:entries} 中全体矩阵元素的模长等于 $1/q$，故得到全局均匀混合。
+\end{proof}
+
+\begin{theorem}[四类混合的完整阈值]\label{thm:threshold}
+对于式 \eqref{eq:H} 构造的配对谱哈密顿量，存在精确瞬时均匀混合与精确均匀平均混合，两者均等价于 $q<4A$；存在任意精度近似瞬时均匀混合与近似均匀平均混合，两者均等价于 $q\le4A$。当 $q>4A$ 时，对任意观测时间分布 $\mu$，任意平均概率行与均匀分布间的全变差距离至少为
+\[
+ \frac{q-1}{q^3}(q-4A)^2.
+\]
+当 $q=4A$ 时，不存在任何精确均匀平均混合的时间分布。
+\end{theorem}
+\begin{proof}
+频率的有理线性无关性与 Kronecker 逼近定理保证 $(\e^{it\beta_1},\ldots,\e^{it\beta_d})$ 的正时间轨道在 $d$ 维环面中稠密，任意正时间尾部亦然。式 \eqref{eq:F} 在环面上的最小值为 $q-4A$，最大值为 $q$。
+
+当 $q<4A$ 时，连续时间函数在任意晚的时间都可以取到正、负值。由介值定理，它在任意晚的时间仍存在精确零点。由命题 \ref{prop:witness} 得两种精确混合成立。
+
+当 $q=4A$ 时，由于 $a_j>0$，零点要求全部 $\cos(\beta_jt)=-1$，即 $\beta_jt/\pi$ 同时为奇整数。取两个不同指标可知其频率比为有理数，与线性无关性矛盾。虽然实际时间不能到达零点，环面上的最小值仍为零，由轨道稠密性可获得任意小的 $|F|$。式 \eqref{eq:entries} 与反三角不等式给出
+\[
+ \big||U_{xy}|-1/q\big|\le |F|/q .
+\]
+当 $|F|<1$ 时进一步有
+\[
+ |M_{xy}-1/q^2|\le3|F|/q^2 .
+\]
+从而存在近似瞬时混合，取单点时间分布即得近似均匀平均混合。命题 \ref{prop:witness} 排除了精确平均混合。
+
+当 $q>4A$ 时，所有时间均满足 $|F(t)|\ge q-4A>0$。对直线概率恒等式积分，得参考直线上相对于均匀目标的超额量下界；由全变差距离的集合表征，得到定理中的正下界。因此两种近似混合都不可能成立。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{threshold.pdf}
+\caption{频率 $(1,\sqrt2)$、重数 $a_1=a_2=1$ 的三个不同有限域阶数实例。分别对应精确混合、仅近似混合和存在正误差下界的情形。虚线为 $F/q$ 的环面最小值。该图用于说明解析定理，不以有限轨迹作为证明。}
+\end{figure}
+
+\begin{proposition}[采样时间的原子性]\label{prop:atomic}
+对于具有零方向能量的仿射平面哈密顿量，任意精确局部均匀平均混合的时间分布都集中在离散、可数的时刻集合上。因此，任何无原子时间分布（包括具有概率密度的分布）均无法实现精确混合。
+\end{proposition}
+\begin{proof}
+实解析函数 $g(t)=\operatorname{Re}S(t)-1$ 在 $t=0$ 处为 $q\ne0$，故其零点孤立且可数。由命题 \ref{prop:witness}，精确混合法几乎处处满足 $S(t)=1$，必然集中于该可数零点集合的子集。无原子分布对此集合赋予的概率为零。
+\end{proof}
+
+\section{一般谱刚性判据}
+守恒直线的概率平方恒等式也可从一般特征向量的加权范数结构出发导出。这一方法揭示了近似混合谱障碍的等号情形。
+\begin{proposition}\label{prop:general}
+设 $Hv=\lambda v$ 为任意有限维 Hermitian 哈密顿量的非零特征向量。对初始顶点 $x$，令 $r_y=|v_y|$，$R=\sum_y r_y$，$c=|v_x|$。通过为演化振幅乘以模长为一的相位因子，可以定义 $z_y(t)$，使 $\sum_y r_yz_y(t)=c$ 且
+\begin{equation}
+ \sum_y r_y M_{yx}(t)-\frac{c^2}{R}
+ =\sum_y r_y\left|z_y(t)-\frac{c}{R}\right|^2 .
+\end{equation}
+故近似局部均匀平均混合必须满足 $\sqrt N|v_x|\le\|v\|_1$。若等号成立且存在精确时间分布，则对所有 $v_y\ne0$ 的坐标，该分布几乎处处满足 $z_y=c/R$。
+\end{proposition}
+\begin{proof}
+当 $c>0$ 时，对 $r_y>0$ 的坐标定义
+\[
+ z_y=\e^{-it\lambda}\frac{v_x}{c}\frac{\overline v_y}{r_y}U_{yx}.
+\]
+若 $c=0$，省略其中的 $v_x/c$；零坐标可任取单位相位。由 $v^*U=\e^{it\lambda}v^*$，有 $\sum_y r_yz_y=c$。展开平方即可得到恒等式。在均匀分布下左侧为 $R/N-c^2/R$，故非负性给出必要条件。等号情形对时间分布积分后，所有正权残差必须几乎处处为零。
+\end{proof}
+特别地，若特征向量在包含 $x$ 的 $m$ 个支撑顶点上具有相同模长，则保持在该支撑内的概率至少为 $1/m$，均匀目标为 $m/N$。若 $m^2<N$，连近似平均混合都不可能；若 $m^2=N$，则每个采样时刻必须达到这一概率下界。仿射平面上的参考直线恰好处于该临界情形。近似瞬时混合的原始特征向量必要条件已由 Monterde 给出 \cite{monterde}，本文主要扩展到时间分布与等号刚性。
+
+\section{精确时刻的算术性质}
+以下是独立于主阈值定理的解析推论，使用经典超越数理论 \cite{baker}。
+\begin{proposition}
+若有理线性无关的 $\beta_j$ 均为代数数，则所有精确混合时刻均为超越数。若 $d=2$ 且 $b>0$，任意精确时刻的所有非平凡整数谱特征相位 $\e^{it(u_1\beta_1+u_2\beta_2)}$ 均为超越数。对于一般 $d\ge2$，后一个结论可由 Schanuel 猜想推出。
+\end{proposition}
+\begin{proof}
+若 $t$ 非零且为代数数，则指数 $0,\pm it\beta_j$ 均为相异代数数。关系
+\[
+ b+\sum_j a_j(\e^{it\beta_j}+\e^{-it\beta_j})=0
+\]
+违反 Lindemann--Weierstrass 定理（若 $b=0$ 则略去常数项）。零时刻本身不是混合时刻。
+
+对于特征相位断言，记 $z_j=\e^{it\beta_j}$，令
+$P(z)=b+\sum_j a_j(z_j+z_j^{-1})$。假设非零整数向量 $u$ 对应的 $z^u$ 为代数数，除以坐标最大公因数可将其化为本原向量。将其扩充为整数幺模基，得到新变量 $X=z^u,Y_2,\ldots,Y_d$，对应有理线性无关的代数频率 $\gamma_1,\ldots,\gamma_d$。
+
+当 $d=2$ 时，若 $X\ne0,1$，则 $Y_2$ 是以对数 $it\gamma_1$ 确定的 $X^{\gamma_2/\gamma_1}$ 的一个值，由 Gelfond--Schneider 定理它必为超越数。若 $X=1$，则 $t\gamma_1=2k\pi$（$k\ne0$），对 $(-1)^{2k\gamma_2/\gamma_1}$ 应用同一定理即可。一般 $d$ 下，Schanuel 猜想给出这些指数输入及其指数值生成域的超越次数至少为 $d$。输入只需一个超越参数 $t$，而 $X$ 又是代数数，故剩余 $d-1$ 个相位在代数数域上代数无关。
+
+因此，代入代数数 $X$ 后 Laurent 多项式必须恒为零。按模去 $\mathbb Z u$ 的陪集对指数支撑分组，每个非零系数所在的陪集必须至少含有两项。由于常数项 $b>0$，含有零向量的陪集须包含某个 $\pm e_j$，这迫使 $u$ 平行于某一坐标轴；但任意其他坐标轴的指数必位于单项陪集中，矛盾。
+\end{proof}
+因此，当 $q<4A$ 且 $b>0$ 时，虽然存在精确均匀混合，但只搜索代数谱特征相位的算法会遗漏所有精确混合时刻（秩二情形无条件成立）。该结果直接限制了某类统一判定方法的适用范围。
+
+\section{形式化验证及研究边界}
+配套 Lean~4 工程通过有限集基数等价建立实际方向能量赋值，证明仿射平面投影、矩阵指数、真实谱与有理谱秩，并证明任意 Borel 概率时间分布下的四类混合阈值。主定理为 \texttt{PairedMaster.four\_mixing\_thresholds}，\texttt{AffineBorel} 证明真实连续演化的可积性与随机时间刚性，\texttt{AffineAtomic} 证明可数支撑并排除无原子分布。第5节的超越数推论是解析证明，不全部包含在已认证的主定理中。源代码哈希和复现脚本随工程提供。
+
+该结果确定了一个任意高谱秩的仿射平面加权图族中，精确瞬时、精确平均、近似瞬时及近似平均混合之间的完整关系。应强调本文允许带符号边权，不能据此宣称解决普通无权图或所有哈密顿量的统一分类。将此机制推广到非负权重与更一般的结合方案是后续研究目标。
+
+\paragraph{AI 使用声明}
+研究过程使用生成式人工智能探索数学方向、推导和审查证明、编写及验证 Lean 形式化代码，并协助撰写论文。本文提供可复现源码并明确解析结果与内核认证的边界，供独立审核。本文尚未经过正式同行评议。
+\begin{thebibliography}{99}
+\bibitem{gmr} C. Godsil, N. Mullin, A. Roy, Uniform mixing and association schemes, \emph{Electron. J. Combin.} 24(3), P3.22 (2017), \href{https://arxiv.org/abs/1301.5889}{arXiv:1301.5889}.
+\bibitem{chan} A. Chan, Complex Hadamard matrices, instantaneous uniform mixing and cubes, \emph{Algebraic Combinatorics} 3 (2020), \href{https://doi.org/10.5802/alco.112}{doi:10.5802/alco.112}.
+\bibitem{mp} M. Muzychuk, I. Ponomarenko, On pseudocyclic association schemes, \emph{Ars Math. Contemp.} 5 (2012), 1--25, \href{https://arxiv.org/abs/0910.0682}{arXiv:0910.0682}.
+\bibitem{mi} A. Munemasa, T. Ikuta, Pseudocyclic association schemes and strongly regular graphs, \emph{Eur. J. Combin.} 31 (2010), 1513--1519, \href{https://arxiv.org/abs/0808.3676}{arXiv:0808.3676}.
+\bibitem{ikuta} T. Ikuta, Classification of complex Hadamard matrices on pseudocyclic amorphous association schemes of three classes, \emph{Kobe Gakuin Law Review} 42(2) (2012), \href{https://www.law-kobegakuin.jp/wp/wp-content/uploads/2018/03/42-2-03.pdf}{publisher PDF}.
+\bibitem{monterde} H. Monterde, Local $\epsilon$-uniform mixing in continuous quantum walks, \href{https://arxiv.org/abs/2603.20977}{arXiv:2603.20977} (2026).
+\bibitem{kang} M. Kang, Moment methods for uniform average mixing on strongly regular graphs, \href{https://arxiv.org/abs/2610.10017}{arXiv:2610.10017} (2026).
+\bibitem{baker} A. Baker, \emph{Transcendental Number Theory}, Cambridge University Press (1975).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,16 @@
+name: Verify affine mixing
+on: [push, workflow_dispatch]
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Fresh pinned build and independent stock replay
+        run: QW_JOBS=2 bash scripts/verify.sh
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: python3 -m pip install sympy==1.14.0
+      - run: python3 tests/check_threshold.py
